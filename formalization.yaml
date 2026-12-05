@@ -5,6 +5,9 @@ project:
   authors: [Jun Le Goh]
   responsible_maintainers: [Jun Le Goh]
   license: "Apache-2.0"
+classification:
+  arxiv: [math.CO]
+  msc2020: ["05C63", "05C15"]
 sources:
   - title: A countable graph with no unfriendly partition
     type: original-proof
@@ -14,3 +17,22 @@ status:
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Quot.sound, Classical.choice]
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6"]
+      framework: OpenAI Codex
+      tool_setup: Local Lean and mathlib, iterative proof compilation and axiom checks.
+      cost:
+        wall_time: not tracked
+        spend_usd: not tracked
+        hardware: Local Windows machine for verification
+      prompting_notes: The author directed successive construction simplifications and requested formalization and explicit statement checks.
+  spend_usd: not tracked
+  notes: Interactive human and AI collaboration.
+fidelity:
+  divergences: No known difference in the advertised conclusion.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: The fully expanded theorem and axioms were checked with Lean 4.36.0. Independent review and Comparator verification have not been established.
