@@ -12,6 +12,53 @@ sources:
   - title: A countable graph with no unfriendly partition
     type: original-proof
     relationship: other
+    # Origin refers to the construction in this project. The README documents
+    # the literature search and its limits; first presentation is provisional.
+  - title: Unfriendly partitions for graphs not containing a subdivision of an infinite clique
+    authors: [Eli Berger]
+    type: article
+    relationship: background
+    location: https://doi.org/10.1007/s00493-015-3261-1
+  - title: Every rayless graph has an unfriendly partition
+    authors: [Henning Bruhn, Reinhard Diestel, Agelos Georgakopoulos, Philipp Sprüssel]
+    type: article
+    relationship: background
+    location: https://arxiv.org/abs/0901.4858
+  - title: Unfriendly Partition Conjecture Holds for Line Graphs
+    authors: [Rafał Kalinowski, Monika Pilśniak, Marcin Stawiski]
+    type: article
+    relationship: background
+    location: https://doi.org/10.1007/s00493-024-00131-1
+  - title: Unfriendly partitions of a graph
+    authors: [Ron Aharoni, E. C. Milner, K. Prikry]
+    type: article
+    relationship: background
+    location: https://doi.org/10.1016/0095-8956%2890%2990092-E
+  - title: Remarks on the countable case of the Unfriendly Partition Problem
+    authors: [Leandro Fiorini Aurichi, Lucas Real]
+    type: preprint
+    relationship: background
+    location: https://arxiv.org/abs/2412.14151
+  - title: Graphs with no unfriendly partitions
+    authors: [E. C. Milner, Saharon Shelah]
+    type: book chapter
+    relationship: background
+    location: https://shelah.logic.at/files/129081/graphs-with-no-unfriendly-partitions.pdf
+  - title: Majority choosability of countable graphs
+    authors: [Marcin Anholcer, Bartłomiej Bosek, Jarosław Grytczuk]
+    type: article
+    relationship: background
+    location: https://doi.org/10.1016/j.ejc.2023.103829
+  - title: Exploring the Unfriendly Partition Conjecture
+    authors: [Aleksander Katan]
+    type: master's thesis
+    relationship: background
+    location: https://ruj.uj.edu.pl/entities/publication/f812235b-5bc0-4179-a219-51393850098d
+  - title: Unfriendly partitions of locally finite Borel graphs
+    authors: [José de Jesús Pelayo-Gómez]
+    type: preprint
+    relationship: background
+    location: https://arxiv.org/abs/2609.11919
 status:
   scope: Countable simple graphs, Boolean vertex colourings and cardinal comparison at every vertex.
   sorry_count: 0
@@ -35,4 +82,4 @@ fidelity:
 review:
   status: self-assessed
   reviewers: []
-  notes: The fully expanded theorem and axioms were checked with Lean 4.36.0. Independent review and Comparator verification have not been established.
+  notes: Lean 4.36.0 checked the expanded statement and axioms. Palomar reported successful mechanical verification of the submitted snapshot. See the README for the literature search and provisional origin assessment.
