@@ -19,17 +19,4 @@ The public result is DirectTest.exists_countable_graph_no_unfriendly_colouring. 
 
 ## Author and licence
 
-Jun Le Goh. This project is licensed under the [Apache License, Version 2.0](LICENSE).
-
-## Provenance
-
-The construction and Lean formalization were developed in an interactive collaboration with OpenAI Codex. The project pins Lean and mathlib to release v4.36.0.
-
-
-## Palomar preparation
-
-Challenge.lean states the result using only mathlib imports. Solution.lean proves the same declaration from DirectTest. Build these independent modules with `lake build Challenge Solution`. The challenge contains the deliberate statement placeholder used by Comparator. The solution uses the completed proof.
-
-Registry verification uses comparator.json and the pinned public commit.
-
-Registry instructions: https://palomar-registry.org/how-to-submit
+Jun Le Goh, using OpenAI Codex. This project is licensed under the [Apache License, Version 2.0](LICENSE).
