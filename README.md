@@ -2,6 +2,8 @@
 
 The theorem constructs a countable simple undirected graph for which every two-colouring has a vertex with strictly more neighbours of its own colour than of the other colour. The comparison is between cardinalities, including at vertices of infinite degree.
 
+[Palomar Registry entry PALOMAR-2026-12-05-000063](https://palomar-registry.org/entry?id=PALOMAR-2026-12-05-000063)
+
 ## The classical problem and the theorem
 
 Does every countable undirected graph admit a partition into two classes such that each vertex has at least as many neighbours in the other class as in its own? Equality is allowed, and the comparison is between cardinalities even at vertices of infinite degree. Aharoni, Milner and Prikry record the conjecture of Cowan and Emerson for general graphs. Aurichi and Real explicitly pose the remaining countable case in the introduction to their 2024 paper. [Aharoni, Milner and Prikry, *Unfriendly partitions of a graph* (1990)](https://doi.org/10.1016/0095-8956%2890%2990092-E) · [Aurichi and Real, *Remarks on the countable case of the Unfriendly Partition Problem* (2024)](https://arxiv.org/abs/2412.14151)
