@@ -8,6 +8,31 @@ Does every countable undirected graph admit a partition into two classes such th
 
 The submitted theorem `UnfriendlyPartition.counterexample` is the logical negation of that countable assertion. Its witness is a countable vertex type with a simple graph (symmetric adjacency and no loops). An arbitrary function from the vertices to `Bool` gives the two classes. For every such function there is a vertex at which the set of opposite-colour neighbours has strictly smaller cardinality than the set of same-colour neighbours. In particular, at a vertex of countably infinite degree the unfriendly condition requires infinitely many opposite-colour neighbours. The quantifier ranges over all colourings, with no definability restriction. [Formal statement](Challenge.lean)
 
+## Proof idea
+
+Picture the graph as a triangular array with infinitely many rows and columns, both numbered $0,1,2,\ldots$. On the diagonal, column $i$ has a test that gives a **yes** or **no** answer once the graph is coloured. Row $i$ extends to the right from that test, with one finite cell in every column $k>i$.
+
+```text
+           Column 0       Column 1       Column 2       Column 3
+Row 0       test 0    ←   cell (0,1) ←   cell (0,2) ←   cell (0,3) ← ···
+Row 1                     test 1     ←   cell (1,2) ←   cell (1,3) ← ···
+Row 2                                    test 2     ←   cell (2,3) ← ···
+Row 3                                                   test 3     ← ···
+  ⋮                                                                   ⋱
+```
+
+Each test controls all the cells **above it in its column**. The arrows show how a colour can pass **left along a row** toward that row’s test. All edges of the graph are undirected.
+
+Under any unfriendly two-colouring, the construction forces a single rule:
+
+> Column $i$ answers **yes** if and only if every column after $i$ answers **no**.
+
+Row $i$ has a finite set of vertices called *terminals*. Each terminal is adjacent to vertices in its own test and to vertices in every cell of the row. **The terminals are the only vertices of infinite degree.** Each cell has two equally large groups of voters controlled by its column. At a **no**, the groups agree and force the cell to copy the next cell whenever that cell’s outputs agree. At a **yes**, the groups take opposite colours and their votes cancel, allowing a sufficient majority among the row terminals to determine the cell’s outputs. These connections force the rule above using only the unfriendly condition that every vertex must have at least as many neighbours of the opposite colour as of its own.
+
+No sequence of answers obeys this rule. If column $i$ answers yes, every later column answers no, including $i+1$. But then every column after $i+1$ answers no, so $i+1$ must answer yes. The only remaining possibility is that all columns answer no. In that case every column after $0$ answers no, so column $0$ must answer yes.
+
+Thus the graph has no unfriendly two-colouring.
+
 ## How the construction fits the earlier results
 
 Aharoni, Milner and Prikry proved that an unfriendly partition exists for every countable graph with only finitely many vertices of infinite degree. Here there is a distinct infinite-degree terminal in every row. The finite pieces enforce a rule on a sequence of Boolean answers: column *i* answers yes exactly when every column after *i* answers no. A yes forces all later answers to be no, which makes the very next answer yes. If all answers are no, the first answer must be yes. The role of the graph construction is to force that impossible rule using the ordinary undirected neighbour inequality. [Aharoni, Milner and Prikry (1990)](https://doi.org/10.1016/0095-8956%2890%2990092-E) · [Graph construction](DirectTest/Graph.lean) · [Contradiction](DirectTest/Final.lean)
